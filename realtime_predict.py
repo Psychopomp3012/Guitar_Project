@@ -10,7 +10,9 @@ sd.default.device = 4
 fs = 48000
 seconds = 2
 
-model = joblib.load("model.pkl")
+mode_path = "Attempts/Attempts2/model.pkl"
+
+model = joblib.load(mode_path)
 
 def extract_features_from_audio(y, sr):
     y = librosa.resample(y, orig_sr=sr, target_sr=22050)

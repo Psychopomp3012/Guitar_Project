@@ -18,11 +18,14 @@ CAPTURE_SEC = 0.1 # 0.3 is very good
 
 # --------------------------------------
 
-model = joblib.load("model.pkl")
+model_path = "Attempts/Attempt2/model.pkl"
+
+model = joblib.load(model_path)
 audio_q = queue.Queue()
 
 def extract_features_from_audio(y, sr):
     y = librosa.resample(y, orig_sr=sr, target_sr=22050)
+    # y, _ = librosa.effects.trim(y, top_db=20)  # (Optional trimming)
     mfcc = librosa.feature.mfcc(y=y, sr=22050, n_mfcc=40)
     return np.mean(mfcc.T, axis=0)
 
@@ -78,9 +81,18 @@ with stream:
                     y = np.array(buffer)
 
                     feat = extract_features_from_audio(y, FS)
-                    pred = model.predict([feat])[0]
 
-                    print("Played:", pred)
+                    # pred = model.predict([feat])[0]
+                    # print("Played:", pred)
+
+                    probs = model.predict_proba([feat])[0]
+                    pred_index = np.argmax(probs)
+                    pred = model.classes_[pred_index]
+                    confidence = probs[pred_index]
+
+                    if confidence > 0.4:
+                        print(f"Played: {pred} | Confidence: {confidence*100:.2f}%")
+
 
                     capturing = False
 
