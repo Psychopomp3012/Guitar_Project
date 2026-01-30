@@ -1,6 +1,16 @@
+# Guitar Fret Detection using Machine Learning
+
+## Project Overview
+
+Using Machine Learnning to predict which fret of guitar i am playing
+
+Utility: This can be used to make learning guitar much easier in comparison
+
+## PIPELINE
+
 🎤 Mic Input  
 ⬇  
-🧹 Audio Preprocessing  
+🧹 Audio Preprocessing (Trim silent audio)
 ⬇  
 📊 Feature Extraction (MFCC / Spectrogram)  
 ⬇  
